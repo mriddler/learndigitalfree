@@ -1,0 +1,7 @@
+├── index.html      (Home page: Hero, Resume Learning banner, Featured Tracks, How It Works)
+├── courses.html    (Catalog: Category filters, search, progress bars per course)
+├── lesson.html     (Classroom: 16:9 youtube-nocookie player, syllabus sidebar, completion toggle)
+├── about.html      (Mission, philosophy, interactive FAQ accordion, feedback form)
+├── styles.css      (Design system, CSS custom properties, dark/light themes, responsive layouts)
+├── data.js         (All 8 tracks and 30 lessons with YouTube IDs, takeaways, and durations)
+└── app.js          (Shared header/footer injection, theme persistence, progress engine, page controllers)
