@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Classroom — Learn Digital Free</title>
+  <meta name="description" content="Distraction-free YouTube video classroom with key takeaways, syllabus navigation, and automatic progress tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="lesson">
+
+  <header id="site-header"></header>
+
+  <!-- Classroom Context Bar -->
+  <div class="classroom-topbar">
+    <div class="container classroom-topbar-inner">
+      <nav class="breadcrumb" id="classroomBreadcrumb" aria-label="Breadcrumb"></nav>
+      <button type="button" class="btn btn-secondary" id="toggleSidebarBtn" style="padding:0.4rem 0.8rem; font-size:0.82rem;">
+        Hide Syllabus
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <div class="container classroom-layout" id="classroomLayout">
+      
+      <!-- LEFT / MAIN: Video Player & Lesson Notes -->
+      <div>
+        <div class="video-stage" id="videoStage"></div>
+
+        <article class="lesson-card">
+          <div class="lesson-header-row">
+            <div>
+              <div id="lessonMetaBadges" style="display:flex; flex-wrap:wrap; gap:0.45rem;"></div>
+              <h1 class="lesson-title" id="lessonTitle">Loading lesson...</h1>
+            </div>
+
+            <button type="button" class="btn btn-complete" id="markCompleteBtn">
+              Mark as Completed
+            </button>
+          </div>
+
+          <p class="lesson-summary" id="lessonSummary"></p>
+
+          <div class="takeaways-box">
+            <h3>Key Takeaways & Action Steps</h3>
+            <ul class="takeaways-list" id="lessonTakeaways"></ul>
+          </div>
+
+          <div class="lesson-nav-footer">
+            <a href="#" id="prevLessonLink" class="btn btn-secondary">← Previous Lesson</a>
+            <a href="#" id="nextLessonLink" class="btn btn-primary">Next Lesson →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT SIDEBAR: Collapsible Course Syllabus -->
+      <aside class="syllabus-sidebar" aria-label="Course Syllabus">
+        <div class="syllabus-header">
+          <h2 id="sidebarCourseTitle" style="font-size:1rem; font-weight:700; margin-bottom:0.35rem;">Course Syllabus</h2>
+          <div id="sidebarProgressText" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.45rem;">0 of 0 completed</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressBar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="syllabus-list" id="syllabusList"></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
