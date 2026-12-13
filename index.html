@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Digital Free — Practical Digital Skills Video Course</title>
+  <meta name="description" content="Free, self-paced video course covering digital marketing, productivity tools, and web fundamentals at learndigitalfree.com." />
+  
+  <!-- Tailwind CSS via CDN (No build tools required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Custom subtle scrollbar for the course playlist */
+    .playlist-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .playlist-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .playlist-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .playlist-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(148, 163, 184, 0.7);
+    }
+    /* Hide scrollbar on mobile pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200">
+
+  <!-- =====================================================================
+       TOP NAVIGATION HEADER
+  ====================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        
+        <!-- Brand Logo & Dark Mode Toggle (Mobile Row) -->
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:bg-emerald-500 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+                Learn Digital <span class="text-emerald-600 dark:text-emerald-400">Free</span>
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">learndigitalfree.com</span>
+            </div>
+          </a>
+
+          <!-- Theme Toggle (Mobile) -->
+          <button type="button" id="themeToggleMobile" aria-label="Toggle dark mode"
+            class="md:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Search Input & Desktop Controls -->
+        <div class="flex items-center gap-3 flex-1 md:max-w-md lg:max-w-lg">
+          <div class="relative flex-1">
+            <label for="searchInput" class="sr-only">Search lessons</label>
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search lessons, topics, or tools..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+            />
+            <button type="button" id="clearSearchBtn" aria-label="Clear search"
+              class="hidden absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Theme Toggle (Desktop) -->
+          <button type="button" id="themeToggleDesktop" aria-label="Toggle dark mode"
+            class="hidden md:inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            title="Switch light/dark theme">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category / Module Filter Pills -->
+      <nav aria-label="Course modules" class="flex items-center gap-2 pb-3 overflow-x-auto no-scrollbar" id="moduleFilterBar">
+        <!-- Rendered dynamically by JavaScript -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN VIDEO THEATER (2-Column Desktop / Stacked Mobile)
+  ====================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN: Video Player & Lesson Details (8 cols on lg) -->
+      <section class="lg:col-span-8 space-y-5" aria-label="Active lesson player">
+        
+        <!-- 16:9 Responsive Video Wrapper -->
+        <div class="relative w-full aspect-video bg-slate-900 rounded-xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800" id="videoContainer">
+          <!-- Lazy-loaded facade or active iframe injected here -->
+        </div>
+
+        <!-- Lesson Metadata & Actions Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          
+          <!-- Top Row: Module Badge, Duration, & Complete Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="activeModuleBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70">
+                Module 1
+              </span>
+              <span id="activeLessonNumber" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Lesson 1 of 15
+              </span>
+              <span class="text-slate-300 dark:text-slate-700">•</span>
+              <span id="activeDuration" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>08:45</span>
+              </span>
+            </div>
+
+            <!-- Mark as Completed Button -->
+            <button type="button" id="toggleCompleteBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+              <!-- Populated dynamically -->
+            </button>
+          </div>
+
+          <!-- Lesson Title & Description -->
+          <div class="space-y-2.5">
+            <h1 id="activeLessonTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+              Loading lesson...
+            </h1>
+            <p id="activeLessonDescription" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <!-- Populated dynamically -->
+            </p>
+          </div>
+
+          <!-- Key Takeaways & Resources Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            
+            <!-- Key Takeaways -->
+            <div class="md:col-span-7 space-y-2.5">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Key Takeaways
+              </h2>
+              <ul id="activeTakeaways" class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+
+            <!-- Downloadable Resources -->
+            <div class="md:col-span-5 space-y-2.5">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Lesson Resources
+              </h2>
+              <div id="activeResources" class="space-y-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Previous / Next Lesson Navigation -->
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" id="prevLessonBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Previous Lesson</span>
+            </button>
+
+            <button type="button" id="nextLessonBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-slate-900 dark:bg-emerald-600 text-white hover:bg-slate-800 dark:hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+              <span>Next Lesson</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Course Playlist & Progress Tracker (4 cols on lg) -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-32" aria-label="Course playlist">
+        
+        <!-- Progress Header -->
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-bold text-base text-slate-900 dark:text-white">Course Curriculum</h2>
+            <span id="progressCountText" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              0 of 15 Completed
+            </span>
+          </div>
+          
+          <!-- Visual Progress Bar -->
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrapper">
+            <div id="progressBarFill" class="h-full bg-emerald-600 dark:bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="flex items-center justify-between mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span id="progressPercentText">0% complete</span>
+            <button type="button" id="resetProgressBtn" class="hover:text-slate-800 dark:hover:text-slate-200 underline decoration-dotted">
+              Reset progress
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Lesson List -->
+        <div id="playlistContainer" class="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[580px] overflow-y-auto playlist-scroll">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>
+        &copy; <span id="currentYear"></span> <strong class="font-semibold text-slate-700 dark:text-slate-200">Learn Digital Free</strong> (learndigitalfree.com). Free education for everyone.
+      </p>
+      <div class="flex items-center gap-5">
+        <a href="mailto:hello@learndigitalfree.com" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">YouTube</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION DATA & LOGIC
+  ====================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * COURSE LESSON DATA
+     * =========================================================================
+     * Edit, reorder, or add new objects to this array to update the website.
+     *
+     * Fields:
+     * - id: Unique numeric or string identifier
+     * - module: Category name used for filter pills and grouping
+     * - title: Lesson headline
+     * - youtubeId: The 11-character YouTube video ID (from youtube.com/watch?v=ID)
+     * - duration: Display length (e.g., "09:15")
+     * - description: Summary shown beneath the video player
+     * - takeaways: Array of bullet points highlighting core concepts
+     * - resources: Array of { label, url } links for worksheets, templates, etc.
+     */
+    const lessons = [
+      // -------------------- MODULE 1: Digital Foundations & Productivity --------------------
+      {
+        id: 1,
+        module: "Module 1: Foundations",
+        title: "Welcome & How the Modern Web Works",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "06:40",
+        description: "Get oriented with the Learn Digital Free curriculum and build a clear mental model of domains, hosting, browsers, and cloud tools.",
+        takeaways: [
+          "How browsers, servers, and DNS connect when you load a website",
+          "Setting up a clean folder and bookmark system for this course",
+          "Choosing free, browser-based tools over expensive desktop software"
+        ],
+        resources: [
+          { label: "Course Syllabus & Roadmap (PDF)", url: "#syllabus" },
+          { label: "Digital Toolkit Checklist", url: "#checklist" }
+        ]
+      },
+      {
+        id: 2,
+        module: "Module 1: Foundations",
+        title: "Cloud Storage & File Organization Systems",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "09:15",
+        description: "Stop losing important documents. Learn a simple naming convention and folder hierarchy that works across Google Drive, Dropbox, and local drives.",
+        takeaways: [
+          "The YYYY-MM-DD file naming rule for instant chronological sorting",
+          "Structuring shared team folders with proper view vs. edit permissions",
+          "Automated backup habits to protect client and personal work"
+        ],
+        resources: [
+          { label: "Starter Folder Tree Template", url: "#folder-template" }
+        ]
+      },
+      {
+        id: 3,
+        module: "Module 1: Foundations",
+        title: "Password Managers & Two-Factor Security",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "08:20",
+        description: "Protect your accounts, websites, and client logins from phishing and credential stuffing using free, open-source security tools.",
+        takeaways: [
+          "Setting up a free password manager across desktop and mobile",
+          "Why authenticator apps beat SMS codes for two-factor authentication",
+          "Spotting common phishing emails and fake login pages"
+        ],
+        resources: [
+          { label: "Account Security Audit Sheet", url: "#security-audit" }
+        ]
+      },
+      {
+        id: 4,
+        module: "Module 1: Foundations",
+        title: "Spreadsheets for Everyday Data & Budgets",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "12:50",
+        description: "Master the five spreadsheet formulas that handle 90% of real-world tracking, project budgeting, and content calendars.",
+        takeaways: [
+          "Using SUMIFS, COUNTIF, and XLOOKUP without memorizing syntax",
+          "Cleaning messy imported CSV files in under two minutes",
+          "Building clean conditional formatting rules for status tracking"
+        ],
+        resources: [
+          { label: "Practice Dataset (.CSV)", url: "#csv-practice" },
+          { label: "Formula Cheat Sheet", url: "#formula-sheet" }
+        ]
+      },
+      {
+        id: 5,
+        module: "Module 1: Foundations",
+        title: "Writing Clear, Actionable Professional Emails",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "07:35",
+        description: "Cut through inbox noise with structured subject lines, scannable formatting, and clear next steps that get faster responses.",
+        takeaways: [
+          "Writing specific subject lines that summarize the ask upfront",
+          "Using the BLUF (Bottom Line Up Front) structure for busy readers",
+          "Creating reusable email snippets for recurring replies"
+        ],
+        resources: [
+          { label: "10 Outreach & Follow-Up Templates", url: "#email-templates" }
+        ]
+      },
+
+      // -------------------- MODULE 2: Websites & No-Code Publishing --------------------
+      {
+        id: 6,
+        module: "Module 2: Web & Content",
+        title: "HTML & CSS Essentials for Non-Developers",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "14:10",
+        description: "Understand the building blocks of every webpage so you can confidently tweak layouts, embed media, and troubleshoot formatting issues.",
+        takeaways: [
+          "Reading basic HTML tags: headings, links, images, and containers",
+          "Inspecting any live webpage using Chrome DevTools",
+          "Understanding spacing, colors, and responsive mobile breakpoints"
+        ],
+        resources: [
+          { label: "HTML/CSS Quick Reference Card", url: "#html-ref" }
+        ]
+      },
+      {
+        id: 7,
+        module: "Module 2: Web & Content",
+        title: "Launching a Free Website on GitHub Pages",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "11:45",
+        description: "Publish a fast, secure, zero-cost static website directly from a GitHub repository and connect your own custom domain name.",
+        takeaways: [
+          "Creating a repository and uploading your index.html file",
+          "Enabling HTTPS and GitHub Pages in repository settings",
+          "Pointing custom DNS A-records and CNAME records to your site"
+        ],
+        resources: [
+          { label: "DNS Configuration Guide", url: "#dns-guide" }
+        ]
+      },
+      {
+        id: 8,
+        module: "Module 2: Web & Content",
+        title: "Visual Design Fundamentals & Typography",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "10:30",
+        description: "Make slides, social graphics, and landing pages look polished by applying contrast, alignment, whitespace, and font pairing rules.",
+        takeaways: [
+          "Pairing one display font with one readable body font",
+          "Checking color contrast ratios for mobile readability",
+          "Using a consistent 8px spacing scale across layouts"
+        ],
+        resources: [
+          { label: "Curated Free Font & Palette Pairings", url: "#design-kit" }
+        ]
+      },
+      {
+        id: 9,
+        module: "Module 2: Web & Content",
+        title: "Recording & Editing Crisp Tutorial Videos",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "13:20",
+        description: "Capture clean screen recordings and clear voiceovers using free tools—without needing an expensive studio microphone or camera.",
+        takeaways: [
+          "Positioning a basic microphone to eliminate room echo",
+          "Setting up OBS Studio scenes for 1080p screen capture",
+          "Trimming dead air and adding simple callout captions"
+        ],
+        resources: [
+          { label: "Pre-Recording Audio Checklist", url: "#audio-checklist" }
+        ]
+      },
+      {
+        id: 10,
+        module: "Module 2: Web & Content",
+        title: "Accessibility & Mobile-First Publishing",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "08:55",
+        description: "Ensure your digital content works smoothly for visitors on slow mobile connections, small screens, and assistive screen readers.",
+        takeaways: [
+          "Writing descriptive alt text for charts, screenshots, and photos",
+          "Compressing images into modern WebP format for fast page loads",
+          "Testing keyboard navigation and tap target sizes on phones"
+        ],
+        resources: [
+          { label: "Web Accessibility Testing Checklist", url: "#a11y-checklist" }
+        ]
+      },
+
+      // -------------------- MODULE 3: Search, Analytics & Growth --------------------
+      {
+        id: 11,
+        module: "Module 3: Search & Growth",
+        title: "How Search Engines Crawl, Index & Rank Pages",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "11:05",
+        description: "Demystify SEO by learning what search engines actually look for when matching user questions with helpful web pages.",
+        takeaways: [
+          "Understanding search intent: informational vs. transactional queries",
+          "Structuring page titles, meta descriptions, and H1/H2 headings",
+          "Verifying your site in Google Search Console for free"
+        ],
+        resources: [
+          { label: "On-Page SEO Audit Worksheet", url: "#seo-worksheet" }
+        ]
+      },
+      {
+        id: 12,
+        module: "Module 3: Search & Growth",
+        title: "Keyword Research Without Paid Subscriptions",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "10:15",
+        description: "Discover what your audience is searching for using autocomplete, People Also Ask, and free trend tools.",
+        takeaways: [
+          "Finding low-competition long-tail questions in your niche",
+          "Grouping related keywords into single comprehensive guides",
+          "Validating seasonal interest with Google Trends"
+        ],
+        resources: [
+          { label: "Keyword Mapping Spreadsheet", url: "#keyword-sheet" }
+        ]
+      },
+      {
+        id: 13,
+        module: "Module 3: Search & Growth",
+        title: "Building an Ethical Email Newsletter from Scratch",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "09:40",
+        description: "Own your audience relationship independently of social media algorithms with a simple, high-trust newsletter setup.",
+        takeaways: [
+          "Creating a useful lead magnet that solves one specific problem",
+          "Configuring SPF and DKIM records so your emails land in inboxes",
+          "Writing a 3-part welcome sequence for new subscribers"
+        ],
+        resources: [
+          { label: "Welcome Sequence Blueprint", url: "#welcome-blueprint" }
+        ]
+      },
+      {
+        id: 14,
+        module: "Module 3: Search & Growth",
+        title: "Privacy-Friendly Website Analytics Explained",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "08:50",
+        description: "Measure which pages and traffic sources actually matter without drowning in vanity metrics or invasive tracking scripts.",
+        takeaways: [
+          "Reading referral sources, top landing pages, and conversion goals",
+          "Using UTM parameters to track links shared on social or email",
+          "Turning monthly traffic insights into concrete content updates"
+        ],
+        resources: [
+          { label: "UTM Link Builder Template", url: "#utm-builder" }
+        ]
+      },
+      {
+        id: 15,
+        module: "Module 3: Search & Growth",
+        title: "Capstone Project: Your 30-Day Digital Action Plan",
+        youtubeId: "M7lc1UVf-VE",
+        duration: "07:15",
+        description: "Bring everything together by publishing your live project page, setting up analytics, and mapping out your next four weeks of consistent output.",
+        takeaways: [
+          "Reviewing your live site against the quality & speed checklist",
+          "Setting a sustainable weekly publishing cadence",
+          "Where to continue learning for free after completing this course"
+        ],
+        resources: [
+          { label: "30-Day Launch Planner (PDF)", url: "#action-plan" },
+          { label: "Course Completion Certificate Template", url: "#certificate" }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE & STORAGE KEYS
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      COMPLETED: 'ldf_completed_lessons_v1',
+      ACTIVE_ID: 'ldf_active_lesson_v1',
+      THEME: 'ldf_theme_v1'
+    };
+
+    const state = {
+      activeLessonId: lessons[0].id,
+      completedIds: new Set(),
+      selectedModule: 'All',
+      searchQuery: '',
+      isPlayerLoaded: false // Lazy-loads iframe only on user click or lesson switch
+    };
+
+    /**
+     * =========================================================================
+     * DOM REFERENCES
+     * =========================================================================
+     */
+    const dom = {
+      videoContainer: document.getElementById('videoContainer'),
+      activeModuleBadge: document.getElementById('activeModuleBadge'),
+      activeLessonNumber: document.getElementById('activeLessonNumber'),
+      activeDuration: document.getElementById('activeDuration').querySelector('span'),
+      activeLessonTitle: document.getElementById('activeLessonTitle'),
+      activeLessonDescription: document.getElementById('activeLessonDescription'),
+      activeTakeaways: document.getElementById('activeTakeaways'),
+      activeResources: document.getElementById('activeResources'),
+      toggleCompleteBtn: document.getElementById('toggleCompleteBtn'),
+      prevLessonBtn: document.getElementById('prevLessonBtn'),
+      nextLessonBtn: document.getElementById('nextLessonBtn'),
+      playlistContainer: document.getElementById('playlistContainer'),
+      moduleFilterBar: document.getElementById('moduleFilterBar'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      progressCountText: document.getElementById('progressCountText'),
+      progressPercentText: document.getElementById('progressPercentText'),
+      progressBarFill: document.getElementById('progressBarFill'),
+      progressBarWrapper: document.getElementById('progressBarWrapper'),
+      resetProgressBtn: document.getElementById('resetProgressBtn'),
+      themeToggleDesktop: document.getElementById('themeToggleDesktop'),
+      themeToggleMobile: document.getElementById('themeToggleMobile'),
+      currentYear: document.getElementById('currentYear')
+    };
+
+    /**
+     * =========================================================================
+     * INITIALIZATION
+     * =========================================================================
+     */
+    function init() {
+      dom.currentYear.textContent = new Date().getFullYear();
+      loadTheme();
+      loadProgress();
+      renderModulePills();
+      renderActiveLesson(false); // Render lightweight facade first for fast initial load
+      renderPlaylist();
+      updateProgressUI();
+      bindEvents();
+    }
+
+    /**
+     * =========================================================================
+     * THEME MANAGEMENT (Crisp Light Default + Dark Mode Toggle)
+     * =========================================================================
+     */
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    /**
+     * =========================================================================
+     * LOCALSTORAGE PROGRESS & ACTIVE LESSON PERSISTENCE
+     * =========================================================================
+     */
+    function loadProgress() {
+      try {
+        const savedCompleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED) || '[]');
+        if (Array.isArray(savedCompleted)) {
+          state.completedIds = new Set(savedCompleted);
+        }
+        const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID);
+        if (savedActive) {
+          const parsed = Number(savedActive);
+          const exists = lessons.some(l => l.id === parsed || String(l.id) === savedActive);
+          if (exists) {
+            state.activeLessonId = isNaN(parsed) ? savedActive : parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read progress from localStorage:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify([...state.completedIds]));
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, String(state.activeLessonId));
+      } catch (e) {
+        console.warn('Could not save progress to localStorage:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING: MODULE FILTER PILLS
+     * =========================================================================
+     */
+    function renderModulePills() {
+      const modules = ['All', ...new Set(lessons.map(lesson => lesson.module))];
+      dom.moduleFilterBar.innerHTML = modules.map(mod => {
+        const isActive = state.selectedModule === mod;
+        const count = mod === 'All'
+          ? lessons.length
+          : lessons.filter(l => l.module === mod).length;
+
+        const baseClasses = 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border';
+        const activeClasses = isActive
+          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800';
+
+        return `
+          <button type="button" data-module="${escapeHtml(mod)}" class="${baseClasses} ${activeClasses}">
+            <span>${escapeHtml(mod)}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-emerald-700/80 text-emerald-50' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}">
+              ${count}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING: ACTIVE VIDEO PLAYER & METADATA
+     * =========================================================================
+     */
+    function renderActiveLesson(autoplayIframe = true) {
+      const lessonIndex = lessons.findIndex(l => l.id === state.activeLessonId);
+      const lesson = lessons[lessonIndex] || lessons[0];
+      state.activeLessonId = lesson.id;
+      saveProgress();
+
+      // 1. Video Container (Lazy-loaded facade vs active youtube-nocookie iframe)
+      if (autoplayIframe || state.isPlayerLoaded) {
+        state.isPlayerLoaded = true;
+        const autoplayParam = autoplayIframe ? '1' : '0';
+        dom.videoContainer.innerHTML = `
+          <iframe
+            class="w-full h-full border-0"
+            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(lesson.youtubeId)}?rel=0&modestbranding=1&autoplay=${autoplayParam}"
+            title="${escapeHtml(lesson.title)}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      } else {
+        // Lightweight facade thumbnail before first play click
+        const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(lesson.youtubeId)}/hqdefault.jpg`;
+        dom.videoContainer.innerHTML = `
+          <button type="button" id="lazyPlayTrigger" aria-label="Play lesson: ${escapeHtml(lesson.title)}"
+            class="group relative w-full h-full flex items-center justify-center bg-slate-950 focus:outline-none">
+            <img src="${thumbUrl}" alt="${escapeHtml(lesson.title)}"
+              class="w-full h-full object-cover opacity-75 group-hover:opacity-60 transition-opacity duration-200" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
+            <div class="relative z-10 flex flex-col items-center gap-3 px-4 text-center">
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-600 group-hover:bg-emerald-500 text-white flex items-center justify-center shadow-xl group-hover:scale-105 transition-all">
+                <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+              <span class="px-3 py-1 rounded-full bg-slate-900/90 text-white text-xs font-medium border border-slate-700">
+                Click to Load Lesson Video (${escapeHtml(lesson.duration)})
+              </span>
+            </div>
+          </button>
+        `;
+        document.getElementById('lazyPlayTrigger').addEventListener('click', () => {
+          renderActiveLesson(true);
+        });
+      }
+
+      // 2. Lesson Metadata
+      dom.activeModuleBadge.textContent = lesson.module;
+      dom.activeLessonNumber.textContent = `Lesson ${lessonIndex + 1} of ${lessons.length}`;
+      dom.activeDuration.textContent = lesson.duration;
+      dom.activeLessonTitle.textContent = lesson.title;
+      dom.activeLessonDescription.textContent = lesson.description;
+
+      // 3. Key Takeaways
+      dom.activeTakeaways.innerHTML = (lesson.takeaways || []).map(item => `
+        <li class="flex items-start gap-2">
+          <svg class="w-4 h-4 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${escapeHtml(item)}</span>
+        </li>
+      `).join('');
+
+      // 4. Downloadable Resources
+      if (lesson.resources && lesson.resources.length > 0) {
+        dom.activeResources.innerHTML = lesson.resources.map(res => `
+          <a href="${escapeHtml(res.url)}"
+            class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 hover:border-emerald-500 dark:hover:border-emerald-500 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors group">
+            <span class="truncate">${escapeHtml(res.label)}</span>
+            <svg class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </a>
+        `).join('');
+      } else {
+        dom.activeResources.innerHTML = `<p class="text-xs text-slate-400">No downloadable files for this lesson.</p>`;
+      }
+
+      // 5. Complete Toggle Button State
+      updateCompleteButtonUI(lesson.id);
+
+      // 6. Prev / Next Button States
+      dom.prevLessonBtn.disabled = lessonIndex <= 0;
+      dom.nextLessonBtn.disabled = lessonIndex >= lessons.length - 1;
+    }
+
+    function updateCompleteButtonUI(lessonId) {
+      const isCompleted = state.completedIds.has(lessonId);
+      if (isCompleted) {
+        dom.toggleCompleteBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-500 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
+        dom.toggleCompleteBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Completed</span>
+        `;
+      } else {
+        dom.toggleCompleteBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-400 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900';
+        dom.toggleCompleteBtn.innerHTML = `
+          <span class="w-4 h-4 rounded-full border-2 border-current inline-block"></span>
+          <span>Mark as Completed</span>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * RENDERING: PLAYLIST SIDEBAR (Grouped by Module)
+     * =========================================================================
+     */
+    function renderPlaylist() {
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = lessons.filter(lesson => {
+        const matchesModule = state.selectedModule === 'All' || lesson.module === state.selectedModule;
+        if (!matchesModule) return false;
+        if (!query) return true;
+
+        const haystack = [
+          lesson.title,
+          lesson.module,
+          lesson.description,
+          ...(lesson.takeaways || [])
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        dom.playlistContainer.innerHTML = `
+          <div class="p-8 text-center space-y-2">
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">No matching lessons found</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Try clearing your search or switching back to "All" modules.</p>
+            <button type="button" id="resetFiltersBtn"
+              class="mt-2 inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500">
+              Show All Lessons
+            </button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('resetFiltersBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.searchQuery = '';
+            state.selectedModule = 'All';
+            dom.searchInput.value = '';
+            dom.clearSearchBtn.classList.add('hidden');
+            renderModulePills();
+            renderPlaylist();
+          });
+        }
+        return;
+      }
+
+      // Group filtered lessons by module while preserving order
+      const groups = [];
+      filtered.forEach(lesson => {
+        let group = groups.find(g => g.module === lesson.module);
+        if (!group) {
+          group = { module: lesson.module, items: [] };
+          groups.push(group);
+        }
+        group.items.push(lesson);
+      });
+
+      dom.playlistContainer.innerHTML = groups.map(group => {
+        const itemsHtml = group.items.map(lesson => {
+          const globalIndex = lessons.findIndex(l => l.id === lesson.id) + 1;
+          const isActive = lesson.id === state.activeLessonId;
+          const isCompleted = state.completedIds.has(lesson.id);
+
+          const rowBg = isActive
+            ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-l-4 border-l-emerald-600 dark:border-l-emerald-400'
+            : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 border-l-4 border-l-transparent';
+
+          const statusIcon = isCompleted
+            ? `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0" title="Completed">
+                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                 </svg>
+               </span>`
+            : `<span class="w-6 h-6 rounded-full border ${isActive ? 'border-emerald-600 text-emerald-700 dark:border-emerald-400 dark:text-emerald-300 font-bold' : 'border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400 font-medium'} text-xs flex items-center justify-center shrink-0">
+                 ${globalIndex}
+               </span>`;
+
+          return `
+            <button type="button" data-lesson-id="${lesson.id}"
+              class="w-full text-left px-4 py-3.5 flex items-start gap-3 transition-colors ${rowBg}">
+              <div class="mt-0.5">${statusIcon}</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold leading-snug ${isActive ? 'text-emerald-900 dark:text-emerald-200' : 'text-slate-800 dark:text-slate-200'}">
+                  ${escapeHtml(lesson.title)}
+                </p>
+                <div class="flex items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <span>${escapeHtml(lesson.duration)}</span>
+                  ${isActive ? '<span class="text-emerald-600 dark:text-emerald-400 font-medium">• Now Playing</span>' : ''}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <div class="px-4 py-2 bg-slate-100/80 dark:bg-slate-800/70 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 sticky top-0 z-10 backdrop-blur-sm">
+              ${escapeHtml(group.module)}
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =========================================================================
+     * PROGRESS BAR UI
+     * =========================================================================
+     */
+    function updateProgressUI() {
+      const total = lessons.length;
+      const completedCount = lessons.filter(l => state.completedIds.has(l.id)).length;
+      const percent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+      dom.progressCountText.textContent = `${completedCount} of ${total} Lessons Completed`;
+      dom.progressPercentText.textContent = `${percent}% complete`;
+      dom.progressBarFill.style.width = `${percent}%`;
+      dom.progressBarWrapper.setAttribute('aria-valuenow', String(percent));
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS
+     * =========================================================================
+     */
+    function bindEvents() {
+      // Theme Toggles
+      dom.themeToggleDesktop.addEventListener('click', toggleTheme);
+      dom.themeToggleMobile.addEventListener('click', toggleTheme);
+
+      // Module Filter Pills (Event Delegation)
+      dom.moduleFilterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-module]');
+        if (!btn) return;
+        state.selectedModule = btn.dataset.module;
+        renderModulePills();
+        renderPlaylist();
+      });
+
+      // Search Input
+      dom.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        dom.clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+        renderPlaylist();
+      });
+
+      dom.clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        dom.searchInput.value = '';
+        dom.clearSearchBtn.classList.add('hidden');
+        dom.searchInput.focus();
+        renderPlaylist();
+      });
+
+      // Playlist Lesson Selection (Event Delegation)
+      dom.playlistContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-lesson-id]');
+        if (!btn) return;
+        const rawId = btn.dataset.lessonId;
+        const numericId = Number(rawId);
+        state.activeLessonId = isNaN(numericId) ? rawId : numericId;
+        renderActiveLesson(true);
+        renderPlaylist();
+
+        // Smooth scroll back to video player on mobile screens
+        if (window.innerWidth < 1024) {
+          dom.videoContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      // Mark as Completed Toggle
+      dom.toggleCompleteBtn.addEventListener('click', () => {
+        const id = state.activeLessonId;
+        if (state.completedIds.has(id)) {
+          state.completedIds.delete(id);
+        } else {
+          state.completedIds.add(id);
+        }
+        saveProgress();
+        updateCompleteButtonUI(id);
+        renderPlaylist();
+        updateProgressUI();
+      });
+
+      // Previous & Next Lesson Buttons
+      dom.prevLessonBtn.addEventListener('click', () => {
+        const idx = lessons.findIndex(l => l.id === state.activeLessonId);
+        if (idx > 0) {
+          state.activeLessonId = lessons[idx - 1].id;
+          renderActiveLesson(true);
+          renderPlaylist();
+        }
+      });
+
+      dom.nextLessonBtn.addEventListener('click', () => {
+        const idx = lessons.findIndex(l => l.id === state.activeLessonId);
+        if (idx < lessons.length - 1) {
+          state.activeLessonId = lessons[idx + 1].id;
+          renderActiveLesson(true);
+          renderPlaylist();
+        }
+      });
+
+      // Reset Progress
+      dom.resetProgressBtn.addEventListener('click', () => {
+        if (state.completedIds.size === 0) return;
+        state.completedIds.clear();
+        saveProgress();
+        updateCompleteButtonUI(state.activeLessonId);
+        renderPlaylist();
+        updateProgressUI();
+      });
+    }
+
+    /**
+     * =========================================================================
+     * SECURITY HELPER
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Boot application
+    init();
+  </script>
+</body>
+</html>
